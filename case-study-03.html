@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study 03: Linux Mint 22.3 Cinnamon Migration &amp; Hardware Upgrade — Monique McCullough</title>
+  <meta name="description" content="End-to-end Windows 10 to Linux Mint 22.3 Cinnamon migration, ext4/SMART diagnostics, ACPI/ZRAM/iwlwifi stabilization, KVM setup, and 4 GB to 8 GB Timetec RAM upgrade." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="site.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MM</span>
+        <span class="brand-meta">
+          <span>Monique McCullough</span>
+          <small>IT Ops · SaaS · CTI</small>
+        </span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="case-study-01.html">Case Study 01</a></li>
+          <li><a href="case-study-02.html">Case Study 02</a></li>
+          <li><a href="case-study-03.html">Case Study 03</a></li>
+          <li><a href="intel-brief.html">The Intel Brief</a></li>
+          <li><a href="skill-tracker.html">Skill Tracker</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button">☀ Light</button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Case Study 03</span>
+        </div>
+        <div class="badge-row" style="margin-bottom:0.85rem;">
+          <span class="badge badge-emerald">Case Study 03</span>
+          <span class="badge badge-neutral">Linux Mint 22.3</span>
+          <span class="badge badge-neutral">Kernel / Storage Triage</span>
+          <span class="badge badge-neutral">Hardware Upgrade</span>
+        </div>
+        <h1>Linux Mint 22.3 Cinnamon Migration &amp; Hardware Upgrade</h1>
+        <p class="lead">
+          Six-week bare-metal migration of an Acer Aspire 5755-6699 from dormant Windows 10 to Linux Mint 22.3 Cinnamon (kernel <code>7.0.0-44-generic</code>), complete with safe <code>fsck</code> &amp; SMART diagnostics, ACPI/X11/ZRAM/<code>iwlwifi</code> stabilization, QEMU/KVM virtualization readiness, and a <strong>4 GB → 8 GB Timetec RAM upgrade (<code>76TT13NUS2R8-4G</code>)</strong>.
+        </p>
+
+        <div class="grid grid-4" style="margin-top:1.75rem;">
+          <div class="stat-card">
+            <div class="stat-value">1,347 → 24 Mi</div>
+            <div class="stat-label">Swap thrashing under load reduced by &gt;98%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">7.6 Gi</div>
+            <div class="stat-label">Total visible RAM (<code>3.7 Gi</code> available)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">PASSED</div>
+            <div class="stat-label">SMART health on <code>/dev/sda</code> (0 bad sectors, 36°C)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">KVM Ready</div>
+            <div class="stat-label">QEMU · OVMF · <code>virtiofsd</code> · <code>claude-desktop</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:start;">
+          <div class="card">
+            <h3>Before vs. After: Swap Usage Under Load (MiB)</h3>
+            <p class="muted" style="font-size:0.86rem; margin-top:0;">
+              Eliminating severe disk-swap thrashing on the 500 GB spinning HDD with <code>vm.swappiness=10</code>, <code>zstd</code> ZRAM, and 8 GB dual-rank RAM.
+            </p>
+            <div class="chart-box chart-box-sm">
+              <canvas id="swapChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Before vs. After: Physical Memory Capacity (GiB)</h3>
+            <p class="muted" style="font-size:0.86rem; margin-top:0;">
+              Comparing baseline usable 4 GB (<code>3,765.2 MiB</code>) vs. verified Dec 19 post-upgrade 8 GB snapshot (<code>7.6 Gi</code> total, <code>3.7 Gi</code> available).
+            </p>
+            <div class="chart-box chart-box-sm">
+              <canvas id="ramChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-sm" id="timeline">
+          <div class="section-header">
+            <div>
+              <h2>Interactive Migration &amp; Remediation Timeline</h2>
+              <p class="muted" style="margin:0;">Filter by project phase to inspect diagnostics, commands, and verified milestones.</p>
+            </div>
+          </div>
+          <div class="filter-bar" id="phaseFilters">
+            <button class="pill-btn active" type="button" data-phase="all">All Phases</button>
+            <button class="pill-btn" type="button" data-phase="phase0">Phase 0 · Windows Prep</button>
+            <button class="pill-btn" type="button" data-phase="phase1">Phase 1 · Migration &amp; Hardening</button>
+            <button class="pill-btn" type="button" data-phase="phase2">Phase 2 · Stabilization</button>
+            <button class="pill-btn" type="button" data-phase="phase3">Phase 3 · KVM &amp; 8 GB RAM</button>
+          </div>
+
+          <div class="timeline" id="migrationTimeline">
+            <div class="timeline-item" data-phase="phase0">
+              <div class="timeline-date">Nov 5 &amp; Nov 16, 2026 · Phase 0</div>
+              <div class="card">
+                <h3>Windows 10 Revival, Backlog Clear &amp; <code>2026_Laptop_Backup</code></h3>
+                <p class="muted" style="font-size:0.9rem; margin:0.35rem 0 0;">
+                  Disabled competing legacy startup items causing HDD/CPU saturation, imaged bootable media and clean backup archive (<code>2026_Laptop_Backup</code>) onto PNY 32GB USB 3.2 drives, and cleared stuck Windows Update queues via elevated Command Prompt:
+                </p>
+                <pre><code>net stop wuauserv
+net stop bits</code></pre>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-phase="phase1">
+              <div class="timeline-date">Late Nov – Dec 1, 2026 · Phase 1</div>
+              <div class="card">
+                <h3>Linux Mint 22.3 Install, UFW / <code>auth.log</code> Hardening &amp; TryHackMe OpenVPN</h3>
+                <p class="muted" style="font-size:0.9rem; margin:0.35rem 0 0;">
+                  Installed Linux Mint 22.3 Cinnamon 64-bit (kernel <code>7.0.0-44-generic</code>), restored <code>2026_Laptop_Backup</code>, configured TryHackMe OpenVPN (<code>tun0</code> verification under <code>~/TryHackMe/vpn/</code>), and captured endpoint hardening baselines:
+                </p>
+                <pre><code>sudo ufw enable &amp;&amp; sudo ufw status verbose | tee -a lab-report.md
+ip -br a | tee -a lab-report.md
+ss -tuln | tee -a lab-report.md
+grep "sudo" /var/log/auth.log | tail -n 5 | tee -a lab-report.md</code></pre>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-phase="phase2">
+              <div class="timeline-date">Dec 4, 2026 · Phase 2</div>
+              <div class="card">
+                <h3>Read-Only ext4 Recovery (<code>fsck /dev/sda3 -y</code>) &amp; SMART Health Rule-Out</h3>
+                <p class="muted" style="font-size:0.9rem; margin:0.35rem 0 0;">
+                  Confirmed read-only remount via write test, aborted an accidental mounted <code>fsck</code> to prevent corruption, rebooted cleanly into BusyBox initramfs for unmounted repair (<code>fsck /dev/sda3 -y</code>), and verified HDD health:
+                </p>
+                <pre><code>sudo smartctl -H -A /dev/sda
+# Overall: PASSED | Reallocated_Sector_Ct: 0 | Current_Pending_Sector: 0
+# Offline_Uncorrectable: 0 | UDMA_CRC_Error_Count: 0 | Temp: 36°C</code></pre>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-phase="phase2">
+              <div class="timeline-date">Dec 6 – Dec 16, 2026 · Phase 2</div>
+              <div class="card">
+                <h3>ACPI, X11, Magic SysRq, <code>zstd</code> ZRAM &amp; <code>iwlwifi</code> 5 GHz Stabilization</h3>
+                <ul class="muted" style="font-size:0.89rem; margin:0.4rem 0 0; padding-left:1.2rem;">
+                  <li><strong>Magic SysRq Safety Net:</strong> Enabled <code>kernel.sysrq = 1</code> for controlled <code>REISUB/REISUO</code> recovery instead of hard power-offs.</li>
+                  <li><strong>Graphics (X11):</strong> Configured Intel UXA acceleration (<code>/etc/X11/xorg.conf.d/20-intel.conf</code>) for Sandy Bridge stability.</li>
+                  <li><strong>Memory &amp; Swap Tuning:</strong> Set <code>vm.swappiness=10</code> and enabled compressed <code>zstd</code> ZRAM (<code>ALGO=zstd</code>, <code>PERCENT=50</code> → auto-scaled to <code>3.8G</code> after RAM upgrade).</li>
+                  <li><strong>Browser Security Hygiene:</strong> Blocked a spoofed installer (<code>AdblockSetup.exe</code>) and standardized on Firefox + uBlock Origin.</li>
+                  <li><strong>Wi-Fi Driver Freeze Fix:</strong> Split Xfinity XB7 into separate 2.4/5 GHz bands (SSIDs/passwords redacted), removed conflicting legacy extender, disabled NetworkManager Wi-Fi power saving, and applied persistent <code>iwlwifi</code> modprobe options.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-phase="phase3">
+              <div class="timeline-date">Dec 17, 2026 · Phase 3</div>
+              <div class="card">
+                <h3>QEMU / KVM / OVMF / <code>virtiofsd</code> &amp; <code>claude-desktop</code> Setup</h3>
+                <p class="muted" style="font-size:0.9rem; margin:0.35rem 0 0;">
+                  Verified hardware virtualization (<code>kvm-ok</code> / <code>/dev/kvm</code>), inspected signed APT GPG keys, added user to <code>kvm</code> and verified <code>wireshark</code> group access, and installed isolated lab virtualization packages:
+                </p>
+                <div class="badge-row" style="margin-top:0.65rem;">
+                  <span class="badge badge-neutral">qemu-system-x86 1:8.2.2</span>
+                  <span class="badge badge-neutral">ovmf 2024.02</span>
+                  <span class="badge badge-neutral">virtiofsd 1.10.0</span>
+                  <span class="badge badge-neutral">claude-desktop 19.28495.1</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item" data-phase="phase3">
+              <div class="timeline-date">Dec 19, 2026 · Phase 3</div>
+              <div class="card">
+                <h3>4 GB → 8 GB Timetec RAM Upgrade (<code>76TT13NUS2R8-4G</code>)</h3>
+                <p class="muted" style="font-size:0.9rem; margin:0.35rem 0 0;">
+                  Audited both occupied DIMM slots via <code>dmidecode -t memory</code> and upgraded from 2×2 GB DDR3 to the matched <strong>Timetec 8 GB Kit (2×4 GB DDR3/DDR3L 1333 MHz PC3-10600, 204-pin SODIMM, 2Rx8)</strong>. Live verified snapshot:
+                </p>
+                <pre><code>free -h
+# Mem:   7.6Gi total | 3.9Gi used | 739Mi free | 3.5Gi buff/cache | 3.7Gi available
+# Swap:  7.8Gi total |  24Mi used | 7.7Gi free
+zramctl: /dev/zram0 | zstd | 3.8G DISKSIZE | 23.8M DATA → 6.3M COMPR</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-sm">
+          <h2>Before vs. After Performance &amp; Reliability Summary</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric / Capability</th>
+                  <th>Baseline (Pre-Migration)</th>
+                  <th>Final Verified State (Dec 19, 2026)</th>
+                  <th>Operational Impact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Operating System</strong></td>
+                  <td class="muted">Dormant Windows 10 w/ queued updates</td>
+                  <td>Linux Mint 22.3 Cinnamon (<code>7.0.0-44-generic</code>)</td>
+                  <td>Lightweight daily security &amp; IT lab workstation</td>
+                </tr>
+                <tr>
+                  <td><strong>Physical RAM</strong></td>
+                  <td class="muted">4 GB DDR3 (3,765.2 MiB usable)</td>
+                  <td>8 GB Timetec (<code>7.6 Gi</code> total, <code>3.7 Gi</code> available)</td>
+                  <td>2× physical memory capacity</td>
+                </tr>
+                <tr>
+                  <td><strong>Swap Usage Under Load</strong></td>
+                  <td class="muted">1,347.0 MiB thrashing to HDD</td>
+                  <td><strong>24 Mi used</strong> (7.7 Gi free) w/ 3.8G ZRAM</td>
+                  <td>Eliminated severe disk-swap bottleneck</td>
+                </tr>
+                <tr>
+                  <td><strong>Swappiness Policy</strong></td>
+                  <td class="muted">Default (<code>60</code>)</td>
+                  <td><code>vm.swappiness = 10</code> (persistent)</td>
+                  <td>Keeps active apps responsive in RAM</td>
+                </tr>
+                <tr>
+                  <td><strong>Storage &amp; Recovery</strong></td>
+                  <td class="muted">Read-only ext4 locks; forced resets</td>
+                  <td>Unmounted <code>fsck</code>, Magic SysRq, SMART <code>PASSED</code></td>
+                  <td>Protected data integrity &amp; safe triage</td>
+                </tr>
+                <tr>
+                  <td><strong>Endpoint Security &amp; Labs</strong></td>
+                  <td class="muted">Unhardened legacy install</td>
+                  <td>UFW, <code>auth.log</code>/port audit, OpenVPN, Wireshark, KVM</td>
+                  <td>Security-first lab &amp; virtualization host</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-sm">
+          <h2>Known Follow-Up Hygiene Items</h2>
+          <div class="grid grid-3">
+            <div class="card">
+              <h3>Consolidate <code>iwlwifi</code> Config</h3>
+              <p class="muted" style="font-size:0.86rem; margin:0;">Merge <code>iwlwifi-fix.conf</code> and <code>iwlwifi.conf</code> into one canonical modprobe file so <code>11n_disable</code> is defined in a single place.</p>
+            </div>
+            <div class="card">
+              <h3>Verify X11 Quote Syntax</h3>
+              <p class="muted" style="font-size:0.86rem; margin:0;">Inspect <code>/etc/X11/xorg.conf.d/20-intel.conf</code> to verify <code>Driver "intel"</code> carries a closing quotation mark.</p>
+            </div>
+            <div class="card">
+              <h3>Optional SATA SSD Swap</h3>
+              <p class="muted" style="font-size:0.86rem; margin:0;">Replacing the 500 GB spinning HDD with a SATA SSD would remove remaining mechanical boot and I/O latency.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pager">
+          <a class="btn btn-secondary" href="case-study-02.html">← Case Study 02</a>
+          <a class="btn btn-primary" href="intel-brief.html">Next: The Intel Brief →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span data-year></span> Monique McCullough · Montclair, NJ · Self-contained native documentation (zero Google Docs links)</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="case-study-01.html">CS01</a>
+        <a href="case-study-02.html">CS02</a>
+        <a href="intel-brief.html">Intel Brief</a>
+        <a href="skill-tracker.html">Skill Tracker</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let swapChart, ramChart;
+
+      function renderCharts() {
+        const t = window.getChartTheme();
+        const swapCtx = document.getElementById("swapChart");
+        const ramCtx = document.getElementById("ramChart");
+
+        if (swapChart) swapChart.destroy();
+        if (ramChart) ramChart.destroy();
+
+        swapChart = new Chart(swapCtx, {
+          type: "bar",
+          data: {
+            labels: ["4 GB Baseline (Heavy Load)", "Browser Closed (4 GB)", "8 GB + ZRAM (Dec 19)"],
+            datasets: [{
+              label: "Swap Used (MiB)",
+              data: [1347.0, 430.6, 24.0],
+              backgroundColor: [t.rose, t.amber, t.emerald],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => `${ctx.raw} MiB swap used` } }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: t.grid },
+                ticks: { color: t.muted }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: t.text, font: { weight: "600", size: 11 } }
+              }
+            }
+          }
+        });
+
+        ramChart = new Chart(ramCtx, {
+          type: "bar",
+          data: {
+            labels: ["Total Visible RAM", "Available Under Load"],
+            datasets: [
+              {
+                label: "4 GB Baseline (GiB)",
+                data: [3.68, 0.66],
+                backgroundColor: t.amber,
+                borderRadius: 6
+              },
+              {
+                label: "8 GB Upgrade (GiB)",
+                data: [7.6, 3.7],
+                backgroundColor: t.emerald,
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: t.text } },
+              tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw} GiB` } }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 9,
+                grid: { color: t.grid },
+                ticks: { color: t.muted }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: t.text, font: { weight: "600" } }
+              }
+            }
+          }
+        });
+      }
+
+      renderCharts();
+      window.addEventListener("portfolio:themechange", renderCharts);
+
+      // Timeline Phase Filter
+      const buttons = document.querySelectorAll("#phaseFilters .pill-btn");
+      const items = document.querySelectorAll("#migrationTimeline .timeline-item");
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", function () {
+          buttons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const phase = btn.getAttribute("data-phase");
+          items.forEach(item => {
+            const match = phase === "all" || item.getAttribute("data-phase") === phase;
+            item.classList.toggle("hidden", !match);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

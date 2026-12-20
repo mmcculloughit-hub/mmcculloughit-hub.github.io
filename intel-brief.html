@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Intel Brief — Cyber Threat Intelligence Publication Hub | Monique McCullough</title>
+  <meta name="description" content="The Intel Brief: behavioral analysis, geopolitical intelligence, and structured threat reporting grounded in judgment under uncertainty, in writing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MM</span>
+        <span class="brand-meta">
+          <span>Monique McCullough</span>
+          <small>IT Ops · SaaS · CTI</small>
+        </span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="case-study-01.html">Case Study 01</a></li>
+          <li><a href="case-study-02.html">Case Study 02</a></li>
+          <li><a href="case-study-03.html">Case Study 03</a></li>
+          <li><a href="intel-brief.html">The Intel Brief</a></li>
+          <li><a href="skill-tracker.html">Skill Tracker</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button">☀ Light</button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>The Intel Brief</span>
+        </div>
+        <div class="badge-row" style="margin-bottom:0.85rem;">
+          <span class="badge badge-amber">In Development — Brief #1 in research</span>
+          <span class="badge badge-accent">Behavioral Analysis</span>
+          <span class="badge badge-indigo">Geopolitical Intelligence</span>
+          <span class="badge badge-neutral">TLP:CLEAR</span>
+        </div>
+        <h1>The Intel Brief</h1>
+        <p class="lead">
+          <em>"Judgment under uncertainty, in writing."</em> — An independent Cyber Threat Intelligence publication translating open-source threat advisories and observed adversary activity into structured, decision-ready analysis for security practitioners and leadership.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#brief-anatomy">Inspect Brief Anatomy →</a>
+          <a class="btn btn-secondary" href="https://github.com/mmcculloughit-hub/cti-intelligence-briefs" target="_blank" rel="noopener noreferrer">Future Archive: cti-intelligence-briefs ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>Publication Philosophy</h2>
+            <p class="muted">
+              In threat intelligence, a concise brief is the job in miniature — proving structured research, risk framing, technical translation, and honest confidence assessments for both technical defenders and non-technical executives.
+            </p>
+            <p class="muted" style="margin-bottom:0;">
+              Rather than chasing sensational headlines or dumping unverified indicator lists, every edition of <strong>The Intel Brief</strong> prioritizes <strong>adversary behavior (TTPs)</strong>, <strong>geopolitical context</strong>, and clear distinctions between confirmed facts and analytical judgment.
+            </p>
+          </div>
+          <div class="card">
+            <h2>Standardized Intelligence Workflow</h2>
+            <div class="flow-row" style="grid-template-columns:1fr 1fr; margin-top:0.5rem;">
+              <div class="flow-step">
+                <div class="step-num">01 · Executive Framing</div>
+                <strong>BLUF</strong>
+                <p class="muted" style="font-size:0.82rem; margin:0.2rem 0 0;">What happened, who is targeted, and business risk in 3–4 sentences.</p>
+              </div>
+              <div class="flow-step">
+                <div class="step-num">02 · Behavioral Lens</div>
+                <strong>MITRE ATT&amp;CK</strong>
+                <p class="muted" style="font-size:0.82rem; margin:0.2rem 0 0;">Focus on durable TTPs rather than brittle indicators alone.</p>
+              </div>
+              <div class="flow-step">
+                <div class="step-num">03 · Honesty</div>
+                <strong>Confidence Level</strong>
+                <p class="muted" style="font-size:0.82rem; margin:0.2rem 0 0;">Explicit <code>Low / Moderate / High</code> tied to source reliability.</p>
+              </div>
+              <div class="flow-step">
+                <div class="step-num">04 · Defense</div>
+                <strong>Defanged IoCs</strong>
+                <p class="muted" style="font-size:0.82rem; margin:0.2rem 0 0;">Immediate mitigations, hunt queries, and safe <code>hxxps://</code> / <code>[.]</code> format.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-sm" id="brief-anatomy">
+          <div class="section-header">
+            <div>
+              <h2>Visual Anatomy of a Standard CTI Brief</h2>
+              <p class="muted" style="margin:0;">Every published brief follows this exact analytical blueprint. Draft <em>Key Findings</em> and <em>MITRE ATT&amp;CK</em> first; write the <em>BLUF</em> last.</p>
+            </div>
+          </div>
+
+          <div class="tracker-card">
+            <div class="tracker-card-header">
+              <span>[Brief Title: Campaign, Vulnerability, or Threat Actor Name]</span>
+              <div class="badge-row">
+                <span class="badge badge-neutral">TLP:CLEAR</span>
+                <span class="badge badge-indigo">Confidence Level: Moderate (OSINT)</span>
+              </div>
+            </div>
+            <div class="tracker-card-body">
+              <div class="kv-grid">
+                <div class="kv"><small>Date</small><span class="mono">YYYY-MM-DD</span></div>
+                <div class="kv"><small>Author</small><span>Monique McCullough</span></div>
+                <div class="kv"><small>TLP Classification</small><span>TLP:CLEAR</span></div>
+                <div class="kv"><small>Target Sector(s)</small><span>e.g., Financial, Tech, Cross-Industry</span></div>
+                <div class="kv"><small>Confidence Level</small><span>Low / Moderate / High (source-backed)</span></div>
+              </div>
+
+              <div class="callout" style="margin:0;">
+                <h4>Executive Summary (BLUF — Bottom Line Up Front)</h4>
+                <p>Written last in 3–4 crisp sentences for non-technical leadership: summarizes what the threat is, who is affected, primary exploitation/delivery method, and potential business impact.</p>
+              </div>
+
+              <div class="grid grid-2">
+                <div class="card" style="padding:1rem;">
+                  <h3>Key Findings</h3>
+                  <ul class="muted" style="margin:0.4rem 0 0; padding-left:1.2rem; font-size:0.88rem;">
+                    <li><strong>Finding 1:</strong> Adversary behavior, evasion, or targeting pattern.</li>
+                    <li><strong>Finding 2:</strong> Infrastructure, exploitation vector, or scope.</li>
+                    <li><strong>Finding 3:</strong> Operational risk or defender blind spot.</li>
+                  </ul>
+                </div>
+                <div class="card" style="padding:1rem;">
+                  <h3>Technical Analysis</h3>
+                  <ul class="muted" style="margin:0.4rem 0 0; padding-left:1.2rem; font-size:0.88rem;">
+                    <li><strong>1. Initial Access &amp; Delivery:</strong> Pretext, vector, staging chain.</li>
+                    <li><strong>2. Execution &amp; Persistence:</strong> Stage 1 → Stage 2 → persistence check.</li>
+                    <li><strong>3. C2 &amp; Impact:</strong> Communication pattern and end objective.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <h3 style="margin-bottom:0.5rem;">MITRE ATT&amp;CK Mapping Table</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Tactic</th>
+                        <th>Technique ID</th>
+                        <th>Technique Name</th>
+                        <th>Observed Behavior</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Initial Access</td>
+                        <td><code>T1190</code></td>
+                        <td>Exploit Public-Facing Application</td>
+                        <td class="muted">[Specific behavior documented from primary advisory]</td>
+                      </tr>
+                      <tr>
+                        <td>Execution</td>
+                        <td><code>TXXXX.XXX</code></td>
+                        <td>[Technique Name]</td>
+                        <td class="muted">[Specific command, script, or payload execution]</td>
+                      </tr>
+                      <tr>
+                        <td>Persistence / Defense Evasion</td>
+                        <td><code>TXXXX.XXX</code></td>
+                        <td>[Technique Name]</td>
+                        <td class="muted">[Persistence mechanism or note if short-lived]</td>
+                      </tr>
+                      <tr>
+                        <td>Command &amp; Control / Impact</td>
+                        <td><code>TXXXX.XXX</code></td>
+                        <td>[Technique Name]</td>
+                        <td class="muted">[Observed C2 channel or final operational impact]</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="grid grid-2">
+                <div class="card" style="padding:1rem;">
+                  <h3>Defensive Recommendations</h3>
+                  <p class="muted" style="font-size:0.86rem; margin:0.35rem 0 0;">
+                    <strong>Immediate (Tactical):</strong> Patch/restrict exposure, block verified IoCs, harden email/application controls.<br />
+                    <strong>Hunting (Operational):</strong> Endpoint parent/child telemetry, network egress patterns, SOC escalation guidance.
+                  </p>
+                </div>
+                <div class="card" style="padding:1rem;">
+                  <h3>Defanged Indicators of Compromise (IoCs)</h3>
+                  <pre style="margin:0.45rem 0 0; font-size:0.8rem;"><code>URL:    hxxps://example-domain[.]com/path
+Domain: example-domain[.]com
+IP:     198[.]51[.]100[.]42   (RFC documentation placeholder)
+SHA256: [Verified 64-character hash from primary source]</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-sm">
+          <h2>OpSec &amp; Analytical Quality Guardrails</h2>
+          <div class="grid grid-3">
+            <div class="callout callout-emerald" style="margin:0;">
+              <h4>Visual Defanging Audit</h4>
+              <p>Every URL, domain, and IP is visually inspected before publishing (<code>hxxp://</code>, <code>hxxps://</code>, <code>[.]</code>) so no live clickable indicator ever appears on the site.</p>
+            </div>
+            <div class="callout callout-amber" style="margin:0;">
+              <h4>Verified Primary Sources Only</h4>
+              <p>Zero placeholder or synthetic malware indicators are ever published as real findings. Real IoCs are cross-verified from primary advisories and public repositories before release.</p>
+            </div>
+            <div class="callout callout-violet" style="margin:0;">
+              <h4>Honest Confidence Framing</h4>
+              <p><strong>Confidence Level</strong> measures source reliability — not threat severity. Corroborated public OSINT analysis is labeled <strong>Moderate Confidence</strong> rather than overstated.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Brief #1 Status &amp; Companion Repository</h2>
+          <p class="muted" style="margin-top:0.35rem;">
+            <strong>Current Status:</strong> <span class="badge badge-amber">In Development — Brief #1 in research</span><br />
+            Brief #1 is being scoped as a tight, one-page advisory analysis verified against a 3-point check: (1) named exploitation method, (2) concrete technical indicators/artifacts, and (3) vendor patch or mitigation. Raw <code>.txt</code> / <code>.csv</code> IoC lists, detection rules, and Markdown archives will be published alongside each completed brief at the planned repository below:
+          </p>
+          <pre><code>https://github.com/mmcculloughit-hub/cti-intelligence-briefs</code></pre>
+          <p class="subtle" style="font-size:0.84rem; margin:0;">
+            Note: The repository link is a planned placeholder that will go live when Brief #1 is finalized and pushed.
+          </p>
+        </div>
+
+        <div class="pager">
+          <a class="btn btn-secondary" href="case-study-03.html">← Case Study 03</a>
+          <a class="btn btn-primary" href="skill-tracker.html">Next: Interactive Skill Tracker →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span data-year></span> Monique McCullough · Montclair, NJ · Self-contained native documentation (zero Google Docs links)</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="case-study-01.html">CS01</a>
+        <a href="case-study-02.html">CS02</a>
+        <a href="case-study-03.html">CS03</a>
+        <a href="skill-tracker.html">Skill Tracker</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

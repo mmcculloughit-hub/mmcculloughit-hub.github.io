@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Monique McCullough</title>
+  <meta name="description" content="Connect with Monique McCullough for conversations on IT Operations, SaaS Support, and Cyber Threat Intelligence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MM</span>
+        <span class="brand-meta">
+          <span>Monique McCullough</span>
+          <small>IT Ops · SaaS · CTI</small>
+        </span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="case-study-01.html">Case Study 01</a></li>
+          <li><a href="case-study-02.html">Case Study 02</a></li>
+          <li><a href="case-study-03.html">Case Study 03</a></li>
+          <li><a href="intel-brief.html">The Intel Brief</a></li>
+          <li><a href="skill-tracker.html">Skill Tracker</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button">☀ Light</button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <span>Contact</span>
+        </div>
+        <span class="eyebrow">Montclair, NJ · Direct Inquiry</span>
+        <h1>Contact</h1>
+        <p class="lead">
+          Open to conversations on <strong>IT Operations, SaaS Support, and Cyber Threat Intelligence</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:start;">
+          <div class="card">
+            <h2>Client-Side Message Helper</h2>
+            <p class="muted" style="margin-top:0;">
+              Compose a concise introduction note locally in your browser (nothing is transmitted or stored on this static GitHub Pages site). Copy the formatted message to share via LinkedIn or your preferred channel.
+            </p>
+            <form id="contactHelperForm">
+              <div class="field">
+                <label for="senderName">Your Name</label>
+                <input class="input" id="senderName" type="text" placeholder="Alex Rivera" />
+              </div>
+              <div class="field">
+                <label for="senderOrg">Organization / Team</label>
+                <input class="input" id="senderOrg" type="text" placeholder="Company or hiring team" />
+              </div>
+              <div class="field">
+                <label for="inquiryTopic">Topic</label>
+                <select class="select" id="inquiryTopic">
+                  <option value="IT Operations Role">IT Operations Role</option>
+                  <option value="SaaS Support / Technical Support Role">SaaS Support / Technical Support Role</option>
+                  <option value="Cyber Threat Intelligence Role">Cyber Threat Intelligence Role</option>
+                  <option value="Portfolio / Case Study Discussion">Portfolio / Case Study Discussion</option>
+                  <option value="Networking / Collaboration">Networking / Collaboration</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inquiryNotes">Brief Message</label>
+                <textarea class="textarea" id="inquiryNotes" placeholder="Share role context, team focus, or what caught your eye in the case studies..."></textarea>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" type="submit">Generate Formatted Note</button>
+                <button class="btn btn-secondary" type="button" id="copyDraftBtn">Copy Draft</button>
+              </div>
+            </form>
+
+            <div id="draftPreviewWrap" style="margin-top:1.15rem; display:none;">
+              <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:0.35rem;">READY-TO-SEND DRAFT</label>
+              <pre id="draftPreview" style="white-space:pre-wrap; margin:0;"></pre>
+            </div>
+          </div>
+
+          <div class="grid" style="gap:1.15rem;">
+            <div class="card">
+              <h2>Direct Channels</h2>
+              <div class="kv-grid" style="grid-template-columns:1fr; margin-top:0.75rem;">
+                <div class="kv">
+                  <small>Location</small>
+                  <span>Montclair, NJ</span>
+                </div>
+                <div class="kv">
+                  <small>GitHub</small>
+                  <span><a href="https://github.com/mmcculloughit-hub" target="_blank" rel="noopener noreferrer">https://github.com/mmcculloughit-hub ↗</a></span>
+                </div>
+                <div class="kv">
+                  <small>Portfolio URL</small>
+                  <span><a href="https://mmcculloughit-hub.github.io">https://mmcculloughit-hub.github.io</a></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-emerald">
+              <h4>Privacy-First Static Site</h4>
+              <p>
+                To keep spam and automated scraping off this public repository, direct email addresses and phone numbers are intentionally omitted. Reach out via GitHub or send your copied note via LinkedIn message.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>Quick Portfolio Jump</h3>
+              <div class="btn-row" style="margin-top:0.75rem;">
+                <a class="btn btn-secondary btn-sm" href="case-study-01.html">Case Study 01</a>
+                <a class="btn btn-secondary btn-sm" href="case-study-02.html">Case Study 02</a>
+                <a class="btn btn-secondary btn-sm" href="case-study-03.html">Case Study 03</a>
+                <a class="btn btn-secondary btn-sm" href="intel-brief.html">The Intel Brief</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pager">
+          <a class="btn btn-secondary" href="about.html">← About</a>
+          <a class="btn btn-primary" href="index.html">Back to Home →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span data-year></span> Monique McCullough · Montclair, NJ · Hosted natively on GitHub Pages</div>
+      <div class="footer-links">
+        <a href="case-study-01.html">CS01</a>
+        <a href="case-study-02.html">CS02</a>
+        <a href="case-study-03.html">CS03</a>
+        <a href="intel-brief.html">Intel Brief</a>
+        <a href="skill-tracker.html">Skill Tracker</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById("contactHelperForm");
+      const previewWrap = document.getElementById("draftPreviewWrap");
+      const preview = document.getElementById("draftPreview");
+      const copyBtn = document.getElementById("copyDraftBtn");
+
+      function buildDraft() {
+        const name = (document.getElementById("senderName").value || "[Your Name]").trim();
+        const org = (document.getElementById("senderOrg").value || "").trim();
+        const topic = document.getElementById("inquiryTopic").value;
+        const notes = (document.getElementById("inquiryNotes").value || "").trim();
+        const intro = org ? `${name} from ${org}` : name;
+
+        return [
+          `Subject: ${topic} — Connecting via mmcculloughit-hub.github.io`,
+          ``,
+          `Hi Monique,`,
+          ``,
+          `I'm ${intro}, reaching out after reviewing your portfolio (https://mmcculloughit-hub.github.io).`,
+          notes ? `\n${notes}` : `\nI'd love to connect regarding ${topic.toLowerCase()}.`,
+          ``,
+          `Best regards,`,
+          `${name}`
+        ].join("\n");
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        preview.textContent = buildDraft();
+        previewWrap.style.display = "block";
+        window.showToast("Draft generated locally");
+      });
+
+      copyBtn.addEventListener("click", function () {
+        const text = preview.textContent.trim() || buildDraft();
+        preview.textContent = text;
+        previewWrap.style.display = "block";
+        window.copyText(text, "Message draft");
+      });
+    })();
+  </script>
+</body>
+</html>
