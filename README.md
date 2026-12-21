@@ -1,6 +1,6 @@
 # mmcculloughit-hub.github.io
 
-Self-contained, multi-page **GitHub Pages** portfolio for **Monique McCullough** — *IT Operations, SaaS Support & Cyber Threat Intelligence* (Montclair, NJ).
+Self-contained, multi-page **GitHub Pages** portfolio for **Monique McCullough** — *Client & CS Operations · Queue Systems · Technical Support* (Montclair, NJ).
 
 Live target URL: **https://mmcculloughit-hub.github.io**
 
